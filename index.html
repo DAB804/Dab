@@ -49,7 +49,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .sell{max-width:1100px;width:calc(100% - 32px);margin:12px auto;padding:12px 14px;border:1.5px dashed #b8860b;border-radius:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff}
 .card{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}.card.gd{border:2px solid #E8B923}
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0 auto;width:100%;background:var(--ar);border:1.5px solid #E8B923;border-radius:18px;padding:16px 10px}
-.app{font-weight:800;background:none;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.82rem;color:#000;padding:0}
+.app{text-decoration:none;font-weight:800;background:none;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.82rem;color:#000;padding:0}
 .ai{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;overflow:hidden;box-shadow:0 3px 8px #0002;font-size:30px;color:#fff}.ai svg{width:100%;height:100%}
 .ai.wa{background:#25d366}.ai.sms{background:#0ea5e9}.ai.gm{background:#fff}.ai.sn{background:#fffc00}
 .mapbox iframe{width:100%;height:260px;border:0;border-radius:14px;background:#eee}
@@ -97,9 +97,14 @@ footer{text-align:center;color:#555;padding:20px}.flash{outline:3px solid #E8B92
 <nav class="dock" id="dock"></nav><div id="fond" data-act="closecart"></div><aside id="drawer"></aside><div class="ov" id="ov"><div class="box" id="box"></div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{initializeAppCheck,ReCaptchaV3Provider}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import{getFirestore,doc,setDoc,onSnapshot,collection,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,signInAnonymously,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const app=initializeApp({apiKey:"AIzaSyAq7akRFzS_EChEBY5OzkGraD9TDeYPoMY",authDomain:"dabshop-22422.firebaseapp.com",projectId:"dabshop-22422",storageBucket:"dabshop-22422.firebasestorage.app",messagingSenderId:"719144084444",appId:"1:719144084444:web:f68b827003215fa230e519"});
+/* ===== APP CHECK (reCAPTCHA v3) : colle ici ta CLÉ DE SITE (publique), pas la clé secrète ===== */
+const RECAPTCHA_SITE_KEY='6Lcc1DguAAAAAPYZE_VqsMPCq9xRx_6LOToGCaIA';
+if(['localhost','127.0.0.1'].includes(location.hostname))self.FIREBASE_APPCHECK_DEBUG_TOKEN=true;
+if(RECAPTCHA_SITE_KEY!=='6Lcc1DguAAAAAPYZE_VqsMPCq9xRx_6LOToGCaIA'){try{initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn('App Check :',e)}}
 const db=getFirestore(app),auth=getAuth(app),ADMIN='ouzedabo15@gmail.com',DOC=doc(db,'dabshop','boutique');
 const $=s=>document.querySelector(s),enc=encodeURIComponent;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

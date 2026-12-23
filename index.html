@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0ea5e9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dabshop">
+<meta name="apple-mobile-web-app-title" content="DABSHOP">
 <style>
 :root{--bd:#d9dee6;--gr:#f1f2f5;--au:#7a5200;--or:linear-gradient(135deg,#c9961a,#f0c75a 28%,#b8860b 52%,#8a6206 75%,#d4a62a);--ar:linear-gradient(135deg,#f4fcff,#c7ecfb 18%,#fff 30%,#9bd8f5 46%,#e9f8ff 60%,#b0e0f8 78%,#fff);--gem:linear-gradient(135deg,#bae6fd,#7dd3fc 45%,#38bdf8)}
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
@@ -239,12 +239,15 @@ function adminOn(){
 stops.push(onSnapshot(doc(db,'stats','visites'),s=>{VIS=s.exists()?s.data():{};renderDash()},()=>{}));
 stops.push(onSnapshot(collection(db,'demandes'),s=>{DEM=s.docs.map(x=>x.data()).filter(d=>ID_OK.test(d.id)).sort((a,b)=>(b.ts||0)-(a.ts||0));renderDash()},e=>toast(errMsg(e))));
 stops.push(onSnapshot(doc(db,'prive','achats'),s=>{PRIV=s.exists()?(s.data().m||{}):{};privReady=true;applyPriv();renderDash()},()=>{privReady=true}))}
-function adminOffVIS={};{stops.forEach(f=>f());stops=[];DEM=[];PRIV={};privReady=false;DB.produits.forEach(p=>delete p.achat)}
-onAuthStateChanged(auth,u=>{ compter(u);
+function adminOff(){VIS={};stops.forEach(f=>f());stops=[];DEM=[];PRIV={};privReady=false;DB.produits.forEach(p=>delete p.achat)}
+onAuthStateChanged(auth,u=>{
+compter(u);
 if(!u){if(isAdmin){isAdmin=false;adminOff()}signInAnonymously(auth).catch(()=>{});render();return}
 const adm=!!(u.email&&u.email.toLowerCase()===ADMIN&&!u.isAnonymous);
 if(adm&&!isAdmin){isAdmin=true;adminOn()}else if(!adm&&isAdmin){isAdmin=false;adminOff()}
 render()});
+
+
 
 /* ---------- Rendu ---------- */
 const thumb=p=>p.photo?`<img src="${esc(p.photo)}" data-ph="1" alt="">`:'🛍️';
@@ -287,8 +290,8 @@ if(tab==='vue')body=`<div class="row"><span class="inf"><b>Que veux-tu faire ?</
 if(tab==='prod')body=`<div class="dhead"><h3>🛍️ Mes produits</h3><button class="gold" data-act="newprod">＋ Ajouter</button></div><div class="list">${P.map(p=>`<div class="row"><span class="th">${thumb(p)}</span><div class="inf"><b>${esc(p.nom)}</b><br>${eur(p.prix)} · ${esc(p.cat||'')} · vendus ${p.ventes||0} · <b>📦 Stock : ${tracked(p)?p.stock:'non suivi'}</b>${p.visible===false?' · 🙈 caché':''}</div><div class="ac"><button data-act="vendu" data-id="${p.id}">✔ Vendu +1</button><button class="sec" data-act="venduMoins" data-id="${p.id}">− Vendu</button><button class="sec" data-act="stm" data-id="${p.id}">− Stock</button><button class="sec" data-act="stp" data-id="${p.id}">＋ Stock</button><button class="sec" data-act="hide" data-id="${p.id}">${p.visible===false?'👁️ Montrer':'🙈 Cacher'}</button><button class="sec" data-act="edit" data-id="${p.id}">✏️</button><button class="dg" data-act="del" data-id="${p.id}">🗑</button></div></div>`).join('')||'<p class="ds">Aucun produit.</p>'}</div>`;
 if(tab==='dem')body=`<h3>📥 Demandes</h3><div class="list">${DEM.map(demHTML).join('')||'<p class="ds">Aucune demande pour le moment.</p>'}</div>`;
 if(tab==='con'){const c=DB.contact;body=`<h3>💬 Mes contacts</h3><div class="list"><div class="cf"><label>WhatsApp / SMS<small>Avec indicatif, sans +</small><input id="cWa" value="${esc(c.wa)}"></label></div><div class="cf"><label>Gmail<input id="cEm" type="email" value="${esc(c.em)}"></label></div><div class="cf"><label>Snapchat<small>Pseudo sans @</small><input id="cSn" value="${esc(c.sn)}"></label></div><div class="cf"><label>Adresse<input id="cAdr" value="${esc(c.adr)}"></label></div><button class="gold" data-act="savecontact">💾 Enregistrer mes contacts</button></div>`}
-el.innerHTML=`<div class="dhead"><h2>👑 Espace gestionnaire</h2><button class="sec" data-act="logout">Déconnexion</button></div><div class="stats"><div class="stat"><b>${vis}</b><span>Produits</span></div><div class="stat"><b>${DEM.length}</b><span>Demandes</span></div><div class="stat"><b>${ventes}</b><span>Vendus</span></div><div class="stat"><b>${DEM.filter(d=>d.statut==='discussion').length}</b><span>En discussion</span></div><div class="stat"><b>${VIS.total||0}</b><span>Visiteurs</span></div><div class="stat"><b>${VIS['j'+new Date().toISOString().slice(0,10).replace(/-/g,'')]||0}</b><span>Aujourd’hui</span></div>
-<div class="stat"><b>${VIS.total||0}</b><span>Visiteurs</span></div><div class="stat"><b>${VIS['j'+new Date().toISOString().slice(0,10).replace(/-/g,'')]||0}</b><span>Aujourd’hui</span></div></div><div class="tabs">${tb('vue','📊 Vue')}${tb('prod','🛍️ Produits')}${tb('dem','📥 Demandes')}${tb('con','💬 Contact')}</div>${body}`}
+el.innerHTML=`<div class="dhead"><h2>👑 Espace gestionnaire</h2><button class="sec" data-act="logout">Déconnexion</button></div><div class="stats"><div class="stat"><b>${vis}</b><span>Produits</span></div><div class="stat"><b>${DEM.length}</b><span>Demandes</span></div><div class="stat"><b>${ventes}</b><span>Vendus</span></div><div class="stat"><b>${DEM.filter(d=>d.statut==='discussion').length}</b><span>En discussion</span></div><div class="stat"><b>${VIS.total||0}</b><span>Visiteurs</span></div><div class="stat"><b>${VIS['j'+new Date().toISOString().slice(0,10).replace(/-/g,'')]||0}</b><span>Aujourd’hui</span></div></div><div class="tabs">${tb('vue','📊 Vue')}${tb('prod','🛍️ Produits')}${tb('dem','📥 Demandes')}${tb('con','💬 Contact')}</div>${body}`}
+
 function renderCart(){let tot=0,h='';cart=cart.filter(c=>prod(c.id));cart.forEach((c,i)=>{const p=prod(c.id);tot+=Number(p.prix)*c.q;h+=`<div class="cl"><b>${esc(p.nom)}</b><span>${eur(p.prix)}</span><div class="qty"><button class="rnd" data-act="cq" data-id="${i}:-1">−</button><b>${c.q}</b><button class="rnd" data-act="cq" data-id="${i}:1">+</button><span>= ${eur(Number(p.prix)*c.q)}</span><button class="dg" data-act="crm" data-id="${i}">🗑</button></div></div>`});
 const msg='Bonjour Dabshop, commande :\n'+cart.map(c=>'• '+c.q+' x '+prod(c.id).nom).join('\n')+'\nTotal '+eur(tot),w=digits(DB.contact.wa);
 $('#drawer').innerHTML=`<div style="display:flex;justify-content:space-between"><h3>🛒 Panier</h3><button class="sec" data-act="closecart">✕</button></div><div style="flex:1;overflow:auto;display:grid;gap:8px;align-content:start">${h||'Panier vide'}</div><p><b>Total : ${eur(tot)}</b></p>${cart.length?(w?`<a class="btn wa full" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${enc(msg)}">💬 Commander par WhatsApp</a>`:'<p class="ds">Le gestionnaire n’a pas encore ajouté de WhatsApp.</p>')+'<button class="sec full" data-act="clearcart">Vider le panier</button>':''}`;

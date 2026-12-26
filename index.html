@@ -112,7 +112,6 @@ input:not([type=file]),select,textarea{padding:11px;border:1px solid var(--bd);b
 .dock button[data-act]::before{content:"\2699\FE0E"}
 
 @media(max-width:360px){main{grid-template-columns:1fr}.nom{font-size:26px}.logo{width:36px;height:36px}.ib{width:36px;height:36px}.apps{grid-template-columns:1fr 1fr}.dock a,.dock button{font-size:.62rem}}
-
 /* Ordinateur */
 @media(min-width:900px){
 body{padding-bottom:0}.dock{display:none}.toast{bottom:30px}
@@ -130,14 +129,44 @@ main{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:32px 24px}
 #contact{display:grid;grid-template-columns:1fr 1.4fr;gap:24px}#contact>div:nth-child(2){display:none}
 .ov{align-items:center}.box{border-radius:28px}
 }
+
 @media(min-width:1100px){
 .nom{font-size:48px}.logo{width:60px;height:60px}.ib{width:52px;height:52px;font-size:25px}
 .hero{display:grid;grid-template-columns:1fr 320px;gap:0 60px;align-items:center;text-align:left;padding:48px max(40px,calc(50% - 620px))}
 .hero h1{margin:0;align-self:end;font-size:3.2rem}.rech{margin:28px 0 0;align-self:start}
 .phone{display:block;grid-column:2;grid-row:1/3;width:320px;height:620px;border:10px solid #14181f;border-radius:42px;background:#fff}
 }
+
 @media(prefers-reduced-motion:reduce){.track{animation:none}.im img{transition:none}}
+.c .ds{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:.85rem;line-height:1.35;min-height:2.7em}
+.c .b h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:1rem}
+.c .b{gap:5px;padding:10px}
+.c .pr{font-size:1.1rem}
+.c .mt{max-height:3.4em;overflow:hidden}
+.c .acts{gap:6px;flex-wrap:nowrap}
+.c .acts button{padding:10px 6px;font-size:.82rem}
+
+@media(min-width:900px){.c .ds{-webkit-line-clamp:3;line-clamp:3;min-height:4.1em;font-size:.95rem}} 
+#contact .card.gd{background:linear-gradient(135deg,#f4fcff,#c7ecfb 18%,#fff 30%,#9bd8f5 46%,#e9f8ff 60%,#b0e0f8 78%,#fff);border:2px solid #E8B923;border-radius:28px;padding:22px 16px 26px;gap:18px}
+#contact .card.gd h3{text-align:left!important;font-size:1.6rem;font-weight:800;color:#9a6b00}
+#contact .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:none;width:100%;background:none;border:0;padding:0}
+#contact .app:nth-child(3){order:4}
+#contact .app:nth-child(4){order:3}
+#contact .app{gap:10px;font-size:1rem;font-weight:800;color:#04283a}
+#contact .ai{width:72px;height:72px;border-radius:22px;box-shadow:0 8px 16px #0003}
+#contact .ai.wa svg rect{fill:#5fd068}
+#contact .ai.gm{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='28' y='38' width='64' height='46' rx='7' fill='%235b84f0'/%3E%3Cpath d='M32 42L60 66L88 42Z' fill='%23dbe6ff'/%3E%3C/svg%3E") center/100% no-repeat}
+#contact .ai.gm svg{display:none}
+
+@media(max-width:600px){
+#contact .card.gd{padding:18px 10px 20px;border-radius:24px;gap:14px}
+#contact .card.gd h3{font-size:1.25rem}
+#contact .apps{gap:4px}
+#contact .app{gap:7px;font-size:.78rem;letter-spacing:-.2px}
+#contact .ai{width:48px;height:48px;border-radius:18px;box-shadow:0 5px 10px #0003}
+}
 </style>
+</head>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
 const $=i=>document.getElementById(i);
@@ -165,12 +194,7 @@ let s=document.getElementById('choix');
 if(!s){s=document.createElement('style');s.id='choix';document.head.appendChild(s)}
 s.textContent=`#navD ${sel},#dock ${sel}{background:#0b2a4a!important;color:#f0c75a!important;box-shadow:0 0 0 2px #e6b94a}`;
 });
-</script>
-</head>
-
-
-
-</head>
+</script
 <body id="top">
 <header class="top"><div class="nv"><img src="log.jpg" class="logo" alt="Logo"><span class="nom">Dabshop</span><nav id="navD"></nav><div class="droite"><button class="ib" data-act="favs" aria-label="Favoris">♡<b id="nbFav"></b></button><button class="ib" data-act="cart" aria-label="Panier">🛒<b id="nbPanier"></b></button></div></div></header>
 <section class="hero"><h1>Découvrez mes articles et discutons du prix ensemble</h1><div class="rech"><input id="recherche" type="search" placeholder="Rechercher un produit…"><button data-act="search" aria-label="Rechercher">🔍</button></div></section>
@@ -374,6 +398,11 @@ document.addEventListener('keydown',e=>{const a=document.activeElement;if(e.key=
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.ph){const s=document.createElement('span');s.textContent='🛍️';t.replaceWith(s)}},true);
 $('#an').textContent=new Date().getFullYear();document.querySelector('.an2').textContent=new Date().getFullYear();
 render();
+document.addEventListener('DOMContentLoaded',()=>{
+const c=document.getElementById('contact');if(!c)return;
+const r=()=>c.querySelectorAll('.app').forEach(a=>{const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.trim()==='Gmail')n.nodeValue='Mail'}});
+r();new MutationObserver(r).observe(c,{childList:true,subtree:true});
+});
 </script>
 </body>
 </html>
